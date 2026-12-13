@@ -1,0 +1,46 @@
+SKU,Product,Lot,Warehouse,Expiry date,Units on hand,Unit cost,Avg weekly sales
+OM3-120,Omega-3 softgels 120 ct,L24-0611,"Toronto, ON",2027-09-30,1400,6.80,45
+OM3-120,Omega-3 softgels 120 ct,L25-0102,"Calgary, AB",2028-02-29,180,6.80,60
+VD3-90,Vitamin D3 1000 IU 90 ct,L25-0340,"Toronto, ON",2028-05-31,2600,2.10,120
+VD3-90,Vitamin D3 1000 IU 90 ct,L25-0512,"Toronto, ON",2028-10-31,1800,2.10,120
+VD3-90,Vitamin D3 1000 IU 90 ct,L25-0341,"Calgary, AB",2028-05-31,1500,2.10,70
+MAG-180,Magnesium glycinate 180 ct,L25-0218,"Toronto, ON",2028-03-31,900,7.40,55
+MAG-180,Magnesium glycinate 180 ct,L25-0219,"Calgary, AB",2028-03-31,640,7.40,40
+PRO-30,Probiotic 50 billion 30 ct,L26-0107,"Toronto, ON",2027-10-15,520,11.20,35
+PRO-30,Probiotic 50 billion 30 ct,L25-0933,"Calgary, AB",2027-07-15,410,11.20,22
+VTC-250,Vitamin C 1000 mg 250 ct,L25-0455,"Toronto, ON",2028-08-31,1900,5.60,80
+VTC-250,Vitamin C 1000 mg 250 ct,L25-0456,"Calgary, AB",2028-08-31,1100,5.60,50
+ZNC-100,Zinc 50 mg 100 ct,L25-0277,"Toronto, ON",2028-04-30,700,2.90,30
+ZNC-100,Zinc 50 mg 100 ct,L23-0990,"Calgary, AB",2026-11-15,40,2.90,18
+ZNC-100,Zinc 50 mg 100 ct,L25-0278,"Calgary, AB",2028-04-30,420,2.90,18
+B12-60,Vitamin B12 60 ct,L25-0390,"Toronto, ON",2028-06-30,610,3.30,26
+B12-60,Vitamin B12 60 ct,L25-0391,"Calgary, AB",2028-06-30,380,3.30,15
+COL-300,Collagen powder 300 g,L25-0601,"Toronto, ON",2028-01-31,450,12.50,28
+COL-300,Collagen powder 300 g,L24-0822,"Calgary, AB",2027-07-31,160,12.50,14
+COL-300,Collagen powder 300 g,L25-0602,"Calgary, AB",2028-03-31,300,12.50,14
+ELD-60,Elderberry gummies 60 ct,L24-1005,"Toronto, ON",2027-08-31,520,6.10,18
+ELD-60,Elderberry gummies 60 ct,L25-0710,"Calgary, AB",2028-02-29,240,6.10,16
+MLT-60,Melatonin 5 mg 60 ct,L25-0520,"Toronto, ON",2028-07-31,1000,2.40,48
+MLT-60,Melatonin 5 mg 60 ct,L24-1130,"Calgary, AB",2027-10-31,900,2.40,30
+ASH-90,Ashwagandha 90 ct,L25-0433,"Toronto, ON",2028-05-31,560,5.90,24
+ASH-90,Ashwagandha 90 ct,L25-0434,"Calgary, AB",2028-05-31,330,5.90,14
+IRN-90,Iron bisglycinate 90 ct,L25-0308,"Toronto, ON",2028-04-30,480,4.10,20
+IRN-90,Iron bisglycinate 90 ct,L25-0309,"Calgary, AB",2028-04-30,260,4.10,12
+MUL-120,Daily multivitamin 120 ct,L25-0566,"Toronto, ON",2028-09-30,1500,8.30,65
+MUL-120,Daily multivitamin 120 ct,L25-0567,"Calgary, AB",2028-09-30,900,8.30,42
+TUR-120,Turmeric curcumin 120 ct,L24-0915,"Toronto, ON",2027-09-15,380,7.90,20
+TUR-120,Turmeric curcumin 120 ct,L25-0644,"Toronto, ON",2028-06-30,400,7.90,20
+TUR-120,Turmeric curcumin 120 ct,L25-0645,"Calgary, AB",2028-06-30,280,7.90,12
+CAL-200,Calcium + D 200 ct,L25-0480,"Toronto, ON",2028-07-31,820,4.70,34
+CAL-200,Calcium + D 200 ct,L25-0481,"Calgary, AB",2028-07-31,460,4.70,20
+EPO-90,Evening primrose oil 90 ct,L25-0372,"Toronto, ON",2028-03-31,330,6.40,16
+EPO-90,Evening primrose oil 90 ct,L25-0373,"Calgary, AB",2028-03-31,190,6.40,9
+GRN-250,Greens powder 250 g,L24-0630,"Toronto, ON",2027-06-30,150,14.80,9
+GRN-250,Greens powder 250 g,L25-0588,"Calgary, AB",2028-01-31,210,14.80,11
+KID-60,Kids' multivitamin gummies 60 ct,L24-0531,"Toronto, ON",2027-05-31,96,5.20,22
+KID-60,Kids' multivitamin gummies 60 ct,L25-0622,"Toronto, ON",2028-04-30,500,5.20,22
+KID-60,Kids' multivitamin gummies 60 ct,L25-0623,"Calgary, AB",2028-04-30,290,5.20,13
+CQ10-60,CoQ10 100 mg 60 ct,L25-0415,"Toronto, ON",2028-05-31,260,9.60,12
+CQ10-60,CoQ10 100 mg 60 ct,L24-0815,"Calgary, AB",2027-08-15,140,9.60,6
+FIB-340,Fibre powder 340 g,L25-0533,"Toronto, ON",2028-08-31,440,6.90,19
+FIB-340,Fibre powder 340 g,L25-0534,"Calgary, AB",2028-08-31,250,6.90,11

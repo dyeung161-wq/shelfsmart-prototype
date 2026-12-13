@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShelfSmart prototype</title>
+<meta name="description" content="ShelfSmart prototype: load an inventory export and see which lots will not sell before the retailer cut-off, and what that stock is worth.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAARVElEQVR42u2de5BcVZ3HP79z7u3u6e55kgQ2EKJJIESEoCiB+IgPVFAXFGuCKG7VsgWULqVr7QILwrYj7gqkVhFcLEtlyxIWyBRBWFdZCjVRXroiz6BBQAMhkGCS6Xl138c5v/2jeyYZQsJkpidkkj5Vd1I107nd/f3e3/v3O0cY/xJKyyw9a9KRXxxWWv5m4+U9KEtRfzTKbKAdCNk/VwKUETYiZi3C/d7o6g09K58YfUVpWUDPGgfo+EAdz+rutvT2OoBDLumemckEZ4r3Z6rXt5nQ5gDUK+o9eGW/XkYQYxBTg84nripGfqvG3BrH6a0vfa335VdiNhkChJXdhuW9bt7F3e0uY76o8FmTCWbhPD5JwatHRFEVRGTcpE7fpajq6Hc2YkwYgDX4ON0s8G0b+288e1VvmZXdluW9fnfSILt5G6n/Vede/smPI6yQ0M7XKME7TQU1Bwjg4yJEEW+sBJIN0cQ9g3Lh+ituuR0QdPTnzgL1qrcslQyC0t1t5lx25rUSmFWg891wlKpTFSFAxDTBrz/EIkaEQJ2qG45S0PkSmFVzLjvzWrq7a1iWSmZ8ElAqGXp6/ILSp9ti73pNNvigH4ocqNRBb67XlAn1IGoKWeuj9O6Msd1P99zUP4LtrgkoYehBF154WrGSbflfkw1O8sNRgkjYRHVCRCQmnw19lD7QElU+tG7FnYOUEHrwr0aAsLLbdAO/foS7TEvm5Cb4DSShEt+z5DhO6QV2NMxmB//VsrzXPfgw15h8tgl+wyyEhH44Skw+e/KDD3MNy3sdpWV2rATUfdY5/9x9mm0J7/DVJEUImug11FdKTS4MXCU5/fkre+8cwdyiCGu7Wfjh+cU0jv8HkTa8H/Hpm6uBDCACqu885KMnfm9Lx4KY1WuwsCyg5wcuv2TBpbYle5pGsUPENgFruCoSnHcmn+uMh4bj/iuu/wUsCwSQw0rdnSblaUQ6cMpoCNZcDQ/ZsAKqfT5gwYae3m0GUJNylsllO3HqmuBPbciGU2dy2U6Tchagph4kf1qd0yb4e4cEdU5RPg2IHH5J95tU5GERMqg2Ado79gBVYlF9iwF5v83YDKquicxeC86czdgMyPsNRpc2EXmdltGlBuVo9QqqTf2/9yRAaphztEGYrd7TDLz2bkxQw5zZAZ52RGnm9veyL1STgHbTzPm8rjQEzQLL622HmxA0CWgS0FxNAg7YFRyIafnJxVDaJGCiwAsQu3RygBmLEYNX3yRgT8CP0wSnnlnFDgRB0T2KPBUwIvRVhhiMKhSzOXwDpCE4EMBP0pSZxQ6uOu0cFs+eh6+lXvZU9yAi9FWHuOKu/+KePz5MMdMyaUkIDoQiVNUlXP6hT3HKse9kaKAPaybme3j1zO6YwTVnnM8Hrr+ULcP9hDaYlF3Y7wnw6mnN5Fg0aw7RcD+pOrzzEy6klIcH6Mq3Mm/GIbz47FYyNkRpEvCay6nDikGYXMeNEYNvoDcUNLa+oJNOqXoRdIpU0SgZ3teN8J59WlMfypB91Q0dDCx+kn52i/MEqkxldbq9pQATsAOVqErikn0vDtD6k/vul8scUo3xE+BAFKrW8MBBbZQzARmvUyQJcPtj97GxvJXQ2nG9h6oSGMspi95GV77Y0GBs0gSIQmwNF/xxA5/Y8DKpTKy3RYFAlada81x6zDz6MkFDJUEBYyz90TD/cPt3eG7b5nEbUCNCFFdZec6/0H3cu6gk0b5BgACRNcwdqnLKS1vpC4NJqSAnwsKBYd63eRs3zT2Y9iTFNahSKoDzjvZckVXnXM6mgT4CY3dLgJGawVZVQhtw7Ow3MhhVyAThPkKAghcouO0dLXaS4pmIjLlfo9WP847j5y6EIAOqu7eoSYJ6N0pCJYlw3rNP2oBGgjRVBliBwFrWbvwTfxksY43d5bupKvNnzKY1l69HzmCnYEIrOICaw7HGUh4s89ffLbF+62ayQbhTPkcAawxDwwP80wfOYsXHz6M8NDAl4B9Y2VDAe0cx28JXTv0MG/q27NILEiBxKe874jiiOMJMYcdOsK/0Su7NdfbbTwYxr6HshDSJqSTRlLZMve4EiDH4OK4FRuHeGUkrDw+OpqN1F1GzohgxU/r0v/4EiCEdGiR78Gx8VCEd6Ac79SRMNBvK/lQTFhuQ9vdx6Nnnsfimn3LMDXfQeuzx+GoFeRWABMGIwY7jMtOoy/J1kQAJApJtW5h56hnMveCS2gcptjHn777Ahl9375TuMiKk3lOJo/HUTQiMIZ/JNqRiNT0JqE0D7uLJt6QD/bQe81YWfOkq1HvUpZgwQ/Tihp2UshGhksS05fIsmbsQK6YevcqrOptGDFuG+nnsxT+TtcE+33McTIlRTdNaEdza2h5C2/O5+Cgi0zWDhf/6H5hcC5rWwK+sf4b1119Na0u+ttVCvZxYSRPmHXQI3z/riyycNae2O85rBoXC9x+8iy/fdSPZIGRfnvwxjX7y06FBbD4PxuCGhxFrt0uF96h3HPHV68jOnoOmKWItbnCAdZf+PWnfViTcDpgRQzWJ+fy7T2fRYQsoVwYZjiOGdnMNx1WqScT57/gIS+YexWBUwRhzABBgDH54iIM/dhaLf/hTjvneKopvPo60vA0JAsQY0v4y8y78Cu1vPRFN0xopIvzxK//I0Lq12Na2MRIzkgQ7uLUDF1UxpmZgd38ZUu9Q75nd1oXzfp+ePTQNGzpLEsKDZvKGz3+JzIxZ5OcdyaKv/ydtb1lCOtBP2reN2Wefx8Ef+1QN/Lo9eO76q9lyz48JO7tGf89O5US/R57NSNnRqYcDpjXRCD6JSQfKAPgkJmhtY9HXb6BwxJtoP+GdvOELl6HejXpCL//kNp6/4TrCzhm7BH+ncqJ6nPe1f195eT/G85EDxg1VRWyAG+jn6a9exKIV360ZWJdii20c/a0ba68xpqb3g4CBx3/HM1+7lKDYOmp0x5PPacsVdm+DXMpgtXIAxgHeYwtF+h5Ywx8uOo+jrv4uJpdDnSNo76zx5D0SBMSbX+KpL10A6hGbGesp7dbMGK6851YeeeFZWsLMmKfdiFBNE85f+mGWvmFRw3s4p4Ubqs4Rdnax7f5f1En4zqgkQM3g+jjiqcsuINq0kaC1vf638dUbVJV7n13Lr9evGxNoSZ2c/uowJx/5FpbNP+bAJABA05Sw8yC23f9z/nDR+aMkjKxnrr6c8kMPEHbtXu+/2r5qgnDjZy6irzKEqbevjHg+qGKMobOlSH91uNb5cKCmIsaScB7zL72SoL2TjTd+h00/upmw86Bxg7/jStXR0VKko62rXk4USBOqcTQafKfeNecDRkno6KLvN/fy2N+ejs0XiF54jqCtHZ1AzVeB0ATc+cSDPLV5A9kgpJomnHD4kSyZexRRmky6622/S8apcwSFIm54CDfYjy0Ux21wXwm+SK2j7at338z//fn3FHIFhob7OfPtJ/PuBccSuWRaZUH3WjZUva+lI16ZF9rTQr3WWgN/ePaFbCxvIbCW1DnmHfRXVJNoWoK/99LRDfBIhJp+f+NBh7Bw1qGjJiBKE2KXTtutjoLp1usfJTGVZHs50TC99xcM9rVeHt1pN9kRFaSjKWo7jqdd6xMtOw7mNarRUdGGkR5MLgFqCMWQhAEZMXhrdlkqGW9SL5d60iDEGktgar6+U8WEGTQaHtfNRUDCDFGakLEBru6ahjZkOIknlSUSEbI2JE4TQmsxIpM6MiGYzAcpR8OkLuUhY1hVMHxk4xZiazA68ebcR/JZbisYhgb6cAr9UYVvrL6dxYfOpxBm8K8Bn6qSCzL89PEHuOPxB/CqbOkb4N9Xr+LaT3yuFrRNeNpGyYUZfvCbe1j9zONkbEDsUorZlglH3nL4pd06EV1cSSLee8Rijp9zBKkqFuW9m/qYFcW4PeyQHpGaRIRfzuzgxZYMOefxUivKDMUVTjh8IcsWHLvbL6qAFWFbZYhVj95LuTpMNghQoBJHvGfBYt4+98h6jWDP1U5gLBvLW1n12H0kLiUTBPzu+af52VOPkAsze4cAawzlyhDnnnQqV55+7nYPR6Aa2Elr2ZzziH9F06wYkrhKNY3H7e0Usy2wY++nCFFUrXtMk5u6LGTz9bq3B2O57L+/z7fv/THtLYU9bt4N9twV9LTl8pyz5IPEcZWhuIpI7YwC0wAbNyDwal/Bitkjw1euDtUM8Q4Owp7eY1cqrjw8gNZPMslncpyz5IPc/NBqEpeO5qimhIARVeFUSb3HGlt3BeubQMnYpievfkIhgOxC/+7pzUakRSZzj7oaZIf5sh2756wxpM7V5oVlLxhhYwwD1WGu+9UdfPMTn6Or0LYdNvUMRpVRndmazdei4Om6H6kI6hyDcXUU2/aWwpi+0tQ5rvvVnQxEFdpy+alVQbW6i6eYbeG2R+/lmb+8yOJD56GqeFXyYZZzl57KrNYOhqIq3/rlrWwa7CM0AVM7djc1QV/iHTMLbZy39FSKuQJ/Gezjqp+tZCiuYurq7LGNf+LhDU9TzLZMaHgjmKgeLGRyPPrCs/xm/TqstZQrQ3z06BOY0zGDcmWIGa0dbBro45u//BFdhbZRX3y6LGsMW4cG+Ow7PsrMti62DZY5rH0Gf9i0gVWP3UdHvohzjmwQUshMfN+IYDI+cT6TpZDNYevtIrOKHRgxo8/6zGIHXflWuvKt05IAFGYVO8ZE1rNaO+jMF+nMF2vzxnXpn3ggpkz4tIwdjZrzfqdiSOpdrYOhfk23NeXfSUkNhjK1CfDmzt3sxYkpI2AoG5SNYgzTpoq9f2xdrDXM2WgQ1ooREJk0AVIX2+mqcnanikYuaYx7qzXMWWvwcn+jPmjqPTaXpzNfxGZy06I/fzx2zmZydOZbsbk8aSMfLC/32/Z3vWnQez1XJnNmmCqBDdg00Acu5YXyFh589glueujnxNO0VjviCb3Yv5UQ+PO2Tfxi3UPc9ui9k297FDHeaSzoxVJPyN0nmeBEjVMP2AmrH/UMRlVEBK+eQiY3LYOwscFYOhp4qSqFbI5gB1d7QjsyZAKjcfrgc//W+46gfnDtTWLtSarphDf80XqyqzNfHCO+09m2K7X2+K5865hMgE7ypmKtqKQ3jR7i4wNu9tVoG1bsZB5XfYXB2h8cK1Ud+50mf4yV9dVomw+4uZZoLy2zG3p6typca7IZgeZZMlPZKWWyGVG4dkNP71ZKy6ygCF8uycL884VKeWCtBPYwTVJtnh3c+DOGJQxEU7ehpb316HXDc4b4co/WKilPPinrLr5hQD0XiDUC4puINdyke7FG1HPBuotvGODJJwVBax7Pk08qpWVB/7/+5PetJx01wxayJ2qcJs0zJRt4pnAhF7pK/K3nr+y9htKygOt/4poHOu9TBzqDsrZXe5f3+pYkOsNH6QMmnw1RTZooNuBI8yQ6o3d5r2dtr+6Y+BxraHvwlEqybsWdAxkbnOJjd7cp5EIUN+5BruYCVY/iTCEX+tjdnbHBKetW3DlAqTTmPHleNepds0YplczWnuuq5YMX3dzaoZ02G5xYO4TSp4JI89DPXfv5ijoTWmsygXFxet3z6/zfbL3+liqlkqGnx4+nAWHkZiMw69zLP/lxhBUS2vkaJXinqaAjPR7ShF1VEW+sBJIN0cQ9g3Lh+ituub1+Wu3IT8Y/JzzyH1Z22/VX3HK7jdzxGqc9KrLZ5jOByYa1jZhrqmlERekBAvj27yyIyYbG5jOBimzWOO2xkTt+/RW33M7KbjsGy3G24Oy86gfQAxxySffMTCY4U7w/U72+zYQ2VxvE0NoAht/POTCCGIPU95H2iauKkd+qMbfGcXrrS1/rffmVmO1pD9SuX1taZulZMzpdd1hp+ZuNl/egLEX90SizgXZgf3VdE6CMsBExaxHu90ZXb+hZ+cToK0rLAnrWuPFqg/8HabSNebbhWdEAAAAASUVORK5CYII=">
+<style>
+:root {
+  --ink: #0F2A22; --green: #1E7A55; --cream: #F3F4EF; --paper: #FFFFFF; --line: #D3DCD6;
+  --mute: #5A6B63; --red: #C8402A; --red-soft: #FBEAE6; --amber: #9A6A00; --amber-soft: #FBF1DA; --green-soft: #E3F1EA;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.5 Calibri, "Segoe UI", Arial, sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+header.top { background: var(--ink); color: #fff; }
+header.top .wrap { display: flex; align-items: center; gap: 14px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+header.top img { width: 44px; height: 44px; border-radius: 10px; }
+.brand { font: 700 28px/1 Cambria, Georgia, serif; letter-spacing: .2px; }
+.brand span { color: #7FD8A8; }
+.tag { margin-left: auto; font-size: 14px; color: #C6D4CB; text-align: right; }
+.tag b { color: #fff; }
+.hero { padding: 28px 0 8px; }
+.hero h1 { font: 700 34px/1.15 Cambria, Georgia, serif; margin: 0 0 8px; text-wrap: balance; }
+.hero p { margin: 0; color: var(--mute); max-width: 70ch; font-size: 17px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 16px 0; }
+.card h2 { font: 700 20px/1.2 Cambria, Georgia, serif; margin: 0 0 4px; }
+.step { display: inline-block; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: var(--green); color: #fff; font: 700 14px/26px Calibri, Arial, sans-serif; margin-right: 8px; vertical-align: 2px; }
+.hint { color: var(--mute); margin: 4px 0 14px; font-size: 15px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+button, .filebtn { font: 600 16px/1 Calibri, "Segoe UI", Arial, sans-serif; border-radius: 8px; padding: 12px 18px; cursor: pointer; border: 1px solid var(--green); }
+.primary, .filebtn { background: var(--green); color: #fff; }
+.ghost { background: #fff; color: var(--green); }
+.link { background: none; border: none; color: var(--green); text-decoration: underline; padding: 12px 4px; font-weight: 400; }
+button:focus-visible, .filebtn:focus-within, select:focus-visible, input:focus-visible { outline: 3px solid #7FD8A8; outline-offset: 2px; }
+.filebtn { position: relative; display: inline-block; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.cols { margin: 14px 0 0; padding: 12px 14px; background: var(--cream); border-radius: 8px; font-size: 14px; color: var(--mute); }
+.cols code { font: 13px/1.4 Consolas, monospace; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+label { font-weight: 600; font-size: 15px; display: block; margin-bottom: 4px; }
+select, input[type=date] { font: 16px Calibri, "Segoe UI", Arial, sans-serif; padding: 9px 10px; border: 1px solid #9DB2A6; border-radius: 8px; background: #fff; color: var(--ink); }
+.settings { display: flex; gap: 24px; flex-wrap: wrap; }
+.msg { border-radius: 8px; padding: 12px 14px; margin: 10px 0; font-size: 15px; }
+.msg.error { background: var(--red-soft); border: 1px solid var(--red); color: #7A2415; font-weight: 600; }
+.msg.warn { background: var(--amber-soft); border: 1px solid #E3C77A; color: #5E4300; }
+.msg ul { margin: 8px 0 0 18px; padding: 0; }
+.fileline { color: var(--mute); font-size: 14px; margin: 0 0 12px; }
+.tiles { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 12px; }
+.tile { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.tile.big { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tile .n { font: 700 30px/1.1 Cambria, Georgia, serif; font-variant-numeric: tabular-nums; }
+.tile.big .n { font-size: 40px; color: #fff; }
+.tile .l { font-size: 14px; color: var(--mute); margin-top: 4px; }
+.tile.big .l { color: #C6D4CB; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: .4px; color: var(--mute); border-bottom: 2px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.strong { font-weight: 700; }
+.nowrap { white-space: nowrap; }
+.sub { display: block; font-size: 13px; color: var(--mute); font-weight: 400; }
+.barcell { min-width: 150px; }
+.bar { height: 10px; background: #F3C9C0; border-radius: 5px; overflow: hidden; margin: 5px 0 3px; }
+.bar .fill { height: 100%; background: var(--green); }
+.chip { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.chip-risk { background: var(--red-soft); color: #9B2C18; }
+.chip-past { background: var(--amber-soft); color: #6B4A00; }
+.chip-expired { background: #E4E7E5; color: #3E5249; }
+.okline { color: var(--mute); font-size: 14px; margin: 12px 0 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.how { font-size: 14px; color: var(--mute); }
+.how li { margin: 3px 0; }
+.soon { border-style: dashed; background: transparent; }
+.soon h2 { color: var(--mute); }
+.soon ul { margin: 8px 0 0 18px; padding: 0; color: var(--mute); }
+.badge { font: 700 12px/1 Calibri, Arial, sans-serif; text-transform: uppercase; letter-spacing: .5px; background: #E4E7E5; color: #3E5249; border-radius: 4px; padding: 4px 7px; margin-left: 8px; vertical-align: 3px; }
+footer { color: var(--mute); font-size: 13px; padding: 16px 0 40px; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .tiles, .two { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 27px; }
+  .tag { margin-left: 0; text-align: left; }
+}
+.report-only .hero, .report-only #step1, .report-only #step2, .report-only .soon { display: none; }
+@page { size: letter portrait; margin: 12mm; }
+@media print {
+  body { background: #fff; font-size: 10.5px; }
+  .wrap { max-width: none; padding: 0; }
+  .hero, #step1, #step2, .soon, .noprint, #messages, footer, .step { display: none !important; }
+  header.top { background: #fff; color: #000; border-bottom: 2px solid #000; }
+  header.top .wrap { padding: 0 0 6px; flex-wrap: nowrap; }
+  header.top img { width: 28px; height: 28px; border-radius: 6px; }
+  .brand { font-size: 20px; } .brand span { color: var(--green); }
+  .tag { margin-left: auto; text-align: right; font-size: 10px; } .tag, .tag b { color: #333; }
+  .card { border: none; padding: 0; margin: 10px 0 0; break-inside: auto; }
+  .card h2 { font-size: 15px; }
+  .tiles { grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 8px; }
+  .tile { padding: 8px 10px; border-color: #999; border-radius: 6px; break-inside: avoid; }
+  .tile .n { font-size: 18px; } .tile .l { font-size: 10px; margin-top: 2px; }
+  .tile.big { background: #fff; color: #000; border: 2px solid #000; }
+  .tile.big .n { font-size: 22px; color: #000; } .tile.big .l { color: #333; }
+  #t-next { font-size: 15px !important; }
+  .two { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tablewrap { overflow: visible; margin-top: 8px !important; }
+  table { font-size: 10.5px; } th { font-size: 9px; padding: 4px 6px; } td { padding: 4px 6px; }
+  tr { break-inside: avoid; }
+  .sub { font-size: 9.5px; } .chip { font-size: 9.5px; padding: 1px 6px; border: 1px solid #999; }
+  .barcell { min-width: 96px; }
+  .bar { height: 6px; margin: 3px 0 2px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .how, .okline, .fileline, .hint { font-size: 10px; margin-top: 6px; margin-bottom: 6px; }
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="data:image/png;base64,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" alt="">
+    <div class="brand">Shelf<span>Smart</span></div>
+    <div class="tag"><b>Prototype</b> · student venture project<br>Your file is read in this browser and never uploaded.</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Which stock won't sell in time?</h1>
+    <p>Load the stock list you already export. ShelfSmart flags every lot that will run past the retailer's shelf-life cut-off before it sells, and puts a dollar figure on it. No new system, no migration.</p>
+  </section>
+
+  <section class="card" id="step1">
+    <h2><span class="step">1</span>Load your stock list</h2>
+    <p class="hint">A CSV export with one row per lot. Not ready with your own file? Try the sample.</p>
+    <div class="row">
+      <button class="primary" id="btn-sample" type="button">Load sample data</button>
+      <span class="filebtn ghost" style="background:#fff;color:#1E7A55">Choose your CSV file<input type="file" id="file" accept=".csv,text/csv,.txt" aria-label="Choose your CSV file"></span>
+      <button class="link" id="btn-template" type="button">Download the sample file to see the layout</button>
+    </div>
+    <div class="cols">Columns we look for (names can vary a little): <code>Product</code> or <code>SKU</code>, <code>Lot</code>, <code>Warehouse</code>, <code>Expiry date</code>, <code>Units on hand</code>, <code>Unit cost</code>, <code>Avg weekly sales</code>.</div>
+  </section>
+
+  <section class="card" id="step2">
+    <h2><span class="step">2</span>Set the retailer's rule</h2>
+    <p class="hint">Retailers refuse stock that is too close to its expiry date. The alert is timed to that cut-off, not to the printed date.</p>
+    <div class="settings">
+      <div><label for="months">Retailers need at least</label>
+        <select id="months">
+          <option value="3">3 months of shelf life left</option>
+          <option value="6" selected>6 months of shelf life left</option>
+          <option value="9">9 months of shelf life left</option>
+          <option value="12">12 months of shelf life left</option>
+        </select></div>
+      <div><label for="asof">Stock list is dated</label><input type="date" id="asof"></div>
+      <div id="dateorder-wrap" hidden><label for="dateorder">Dates in the file are</label>
+        <select id="dateorder">
+          <option value="auto">Work it out for me</option>
+          <option value="dmy">Day / month / year</option>
+          <option value="mdy">Month / day / year</option>
+        </select></div>
+    </div>
+  </section>
+
+  <div id="messages" aria-live="polite"></div>
+
+  <div id="results" hidden>
+    <section class="card">
+      <h2><span class="step">3</span>Alerts</h2>
+      <p class="fileline" id="file-line"></p>
+      <div class="tiles">
+        <div class="tile big"><div class="n" id="t-value"></div><div class="l" id="t-value-label"></div></div>
+        <div class="tile"><div class="n" id="t-lots"></div><div class="l">lots flagged</div></div>
+        <div class="tile"><div class="n" id="t-units"></div><div class="l">units at risk</div></div>
+        <div class="tile"><div class="n" id="t-next" style="font-size:24px"></div><div class="l" id="t-next-label"></div></div>
+      </div>
+      <p class="msg warn" id="alerts-empty" hidden>Nothing is flagged. Every lot is on track to sell before its retailer cut-off.</p>
+      <div class="tablewrap" style="margin-top:16px">
+        <table id="alerts-table">
+          <thead><tr>
+            <th>Product</th><th>Warehouse</th><th>Expires</th><th>Retailer cut-off</th><th>Will it sell?</th>
+            <th class="num">Units at risk</th><th class="num">At cost</th><th>Status</th>
+          </tr></thead>
+          <tbody id="alerts-body"></tbody>
+        </table>
+      </div>
+      <p class="okline" id="ok-line"></p>
+    </section>
+
+    <section class="card" id="report">
+      <h2 id="report-head">Savings report</h2>
+      <p class="hint" id="report-sum"></p>
+      <div class="two">
+        <div>
+          <table><thead><tr><th>By warehouse</th><th class="num">Lots</th><th class="num">Units</th><th class="num">At cost</th></tr></thead><tbody id="site-body"></tbody></table>
+        </div>
+        <div>
+          <table><thead><tr><th>Act before the cut-off in</th><th class="num">Lots</th><th class="num">Units</th><th class="num">At cost</th></tr></thead><tbody id="month-body"></tbody></table>
+        </div>
+      </div>
+      <p class="okline" id="expired-line" hidden></p>
+      <ul class="how">
+        <li>Retailer cut-off = expiry date minus the minimum shelf life you chose.</li>
+        <li>Each product sells its oldest lot first, at its recent weekly sales in that warehouse.</li>
+        <li>Units at risk = what is on hand minus what will sell before the cut-off. Value is at unit cost.</li>
+        <li>"Too late for retailers" means the cut-off has passed. That stock may still sell direct, but not through retail.</li>
+      </ul>
+      <div class="row noprint" style="margin-top:12px">
+        <button class="primary" id="btn-print" type="button">Print or save as PDF</button>
+        <button class="ghost" id="btn-csv" type="button">Download alerts (CSV)</button>
+      </div>
+    </section>
+
+    <section class="card soon">
+      <h2>What comes next <span class="badge">Not in this prototype</span></h2>
+      <ul>
+        <li><b>Recommended moves:</b> transfer to the warehouse that is running low, promote while there is time, or pause the reorder.</li>
+        <li><b>Direct connection</b> to the inventory system, so no export is needed.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>ShelfSmart is a student venture project. The sample data is fictional: the products, lots and numbers are made up. This page works offline and sends nothing over the internet.</footer>
+</main>
+
+<script type="text/plain" id="sample-data">
+SKU,Product,Lot,Warehouse,Expiry date,Units on hand,Unit cost,Avg weekly sales
+OM3-120,Omega-3 softgels 120 ct,L24-0611,"Toronto, ON",2027-09-30,1400,6.80,45
+OM3-120,Omega-3 softgels 120 ct,L25-0102,"Calgary, AB",2028-02-29,180,6.80,60
+VD3-90,Vitamin D3 1000 IU 90 ct,L25-0340,"Toronto, ON",2028-05-31,2600,2.10,120
+VD3-90,Vitamin D3 1000 IU 90 ct,L25-0512,"Toronto, ON",2028-10-31,1800,2.10,120
+VD3-90,Vitamin D3 1000 IU 90 ct,L25-0341,"Calgary, AB",2028-05-31,1500,2.10,70
+MAG-180,Magnesium glycinate 180 ct,L25-0218,"Toronto, ON",2028-03-31,900,7.40,55
+MAG-180,Magnesium glycinate 180 ct,L25-0219,"Calgary, AB",2028-03-31,640,7.40,40
+PRO-30,Probiotic 50 billion 30 ct,L26-0107,"Toronto, ON",2027-10-15,520,11.20,35
+PRO-30,Probiotic 50 billion 30 ct,L25-0933,"Calgary, AB",2027-07-15,410,11.20,22
+VTC-250,Vitamin C 1000 mg 250 ct,L25-0455,"Toronto, ON",2028-08-31,1900,5.60,80
+VTC-250,Vitamin C 1000 mg 250 ct,L25-0456,"Calgary, AB",2028-08-31,1100,5.60,50
+ZNC-100,Zinc 50 mg 100 ct,L25-0277,"Toronto, ON",2028-04-30,700,2.90,30
+ZNC-100,Zinc 50 mg 100 ct,L23-0990,"Calgary, AB",2026-11-15,40,2.90,18
+ZNC-100,Zinc 50 mg 100 ct,L25-0278,"Calgary, AB",2028-04-30,420,2.90,18
+B12-60,Vitamin B12 60 ct,L25-0390,"Toronto, ON",2028-06-30,610,3.30,26
+B12-60,Vitamin B12 60 ct,L25-0391,"Calgary, AB",2028-06-30,380,3.30,15
+COL-300,Collagen powder 300 g,L25-0601,"Toronto, ON",2028-01-31,450,12.50,28
+COL-300,Collagen powder 300 g,L24-0822,"Calgary, AB",2027-07-31,160,12.50,14
+COL-300,Collagen powder 300 g,L25-0602,"Calgary, AB",2028-03-31,300,12.50,14
+ELD-60,Elderberry gummies 60 ct,L24-1005,"Toronto, ON",2027-08-31,520,6.10,18
+ELD-60,Elderberry gummies 60 ct,L25-0710,"Calgary, AB",2028-02-29,240,6.10,16
+MLT-60,Melatonin 5 mg 60 ct,L25-0520,"Toronto, ON",2028-07-31,1000,2.40,48
+MLT-60,Melatonin 5 mg 60 ct,L24-1130,"Calgary, AB",2027-10-31,900,2.40,30
+ASH-90,Ashwagandha 90 ct,L25-0433,"Toronto, ON",2028-05-31,560,5.90,24
+ASH-90,Ashwagandha 90 ct,L25-0434,"Calgary, AB",2028-05-31,330,5.90,14
+IRN-90,Iron bisglycinate 90 ct,L25-0308,"Toronto, ON",2028-04-30,480,4.10,20
+IRN-90,Iron bisglycinate 90 ct,L25-0309,"Calgary, AB",2028-04-30,260,4.10,12
+MUL-120,Daily multivitamin 120 ct,L25-0566,"Toronto, ON",2028-09-30,1500,8.30,65
+MUL-120,Daily multivitamin 120 ct,L25-0567,"Calgary, AB",2028-09-30,900,8.30,42
+TUR-120,Turmeric curcumin 120 ct,L24-0915,"Toronto, ON",2027-09-15,380,7.90,20
+TUR-120,Turmeric curcumin 120 ct,L25-0644,"Toronto, ON",2028-06-30,400,7.90,20
+TUR-120,Turmeric curcumin 120 ct,L25-0645,"Calgary, AB",2028-06-30,280,7.90,12
+CAL-200,Calcium + D 200 ct,L25-0480,"Toronto, ON",2028-07-31,820,4.70,34
+CAL-200,Calcium + D 200 ct,L25-0481,"Calgary, AB",2028-07-31,460,4.70,20
+EPO-90,Evening primrose oil 90 ct,L25-0372,"Toronto, ON",2028-03-31,330,6.40,16
+EPO-90,Evening primrose oil 90 ct,L25-0373,"Calgary, AB",2028-03-31,190,6.40,9
+GRN-250,Greens powder 250 g,L24-0630,"Toronto, ON",2027-06-30,150,14.80,9
+GRN-250,Greens powder 250 g,L25-0588,"Calgary, AB",2028-01-31,210,14.80,11
+KID-60,Kids' multivitamin gummies 60 ct,L24-0531,"Toronto, ON",2027-05-31,96,5.20,22
+KID-60,Kids' multivitamin gummies 60 ct,L25-0622,"Toronto, ON",2028-04-30,500,5.20,22
+KID-60,Kids' multivitamin gummies 60 ct,L25-0623,"Calgary, AB",2028-04-30,290,5.20,13
+CQ10-60,CoQ10 100 mg 60 ct,L25-0415,"Toronto, ON",2028-05-31,260,9.60,12
+CQ10-60,CoQ10 100 mg 60 ct,L24-0815,"Calgary, AB",2027-08-15,140,9.60,6
+FIB-340,Fibre powder 340 g,L25-0533,"Toronto, ON",2028-08-31,440,6.90,19
+FIB-340,Fibre powder 340 g,L25-0534,"Calgary, AB",2028-08-31,250,6.90,11
+</script>
+<script>
+/* ShelfSmart prototype: calculation core. No network calls anywhere in this file. */
+var ShelfSmartCore = (function () {
+  'use strict';
+
+  var COLUMNS = {
+    sku: ['sku', 'productcode', 'itemcode', 'code', 'productsku', 'item', 'codigo', 'referencia'],
+    product: ['product', 'productname', 'name', 'description', 'itemname', 'productdescription', 'produto', 'descricao'],
+    lot: ['lot', 'batch', 'lotnumber', 'batchnumber', 'batchno', 'lotno', 'batchserialnumber', 'lotbatch', 'lote'],
+    site: ['warehouse', 'location', 'site', 'store', 'branch', 'warehousename', 'locationname', 'armazem', 'loja'],
+    expiry: ['expirydate', 'expiry', 'expirationdate', 'expdate', 'bestbefore', 'bestbeforedate', 'exp', 'expires', 'validade', 'datadevalidade'],
+    onhand: ['unitsonhand', 'onhand', 'quantity', 'qty', 'quantityonhand', 'stockonhand', 'available', 'soh', 'units', 'quantidade', 'stock'],
+    cost: ['unitcost', 'averagecost', 'avgcost', 'cost', 'costprice', 'unitcostc', 'custo', 'custounitario'],
+    rate: ['avgweeklysales', 'weeklysales', 'averageweeklysales', 'salesperweek', 'weeklyunits', 'unitsperweek', 'avgweeklyunits']
+  };
+  var LABELS = {
+    sku: 'SKU', product: 'Product', lot: 'Lot', site: 'Warehouse', expiry: 'Expiry date',
+    onhand: 'Units on hand', cost: 'Unit cost', rate: 'Avg weekly sales'
+  };
+  var MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+
+  function key(s) {
+    s = String(s || '').toLowerCase();
+    if (s.normalize) s = s.normalize('NFD'); /* so "Armazem with an accent" matches "armazem" */
+    return s.replace(/[^a-z0-9]/g, '');
+  }
+
+  /* ---- CSV ---- */
+  function detectDelimiter(text) {
+    var first = text.split(/\r?\n/)[0] || '';
+    var best = ',', bestN = -1;
+    [',', ';', '\t'].forEach(function (d) {
+      var n = 0, inQ = false;
+      for (var i = 0; i < first.length; i++) {
+        var c = first[i];
+        if (c === '"') inQ = !inQ;
+        else if (c === d && !inQ) n++;
+      }
+      if (n > bestN) { bestN = n; best = d; }
+    });
+    return best;
+  }
+
+  function parseCSV(text, delim) {
+    var rows = [], row = [], cell = '', inQ = false, i = 0;
+    while (i < text.length) {
+      var c = text[i];
+      if (inQ) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i += 2; continue; }
+          inQ = false; i++; continue;
+        }
+        cell += c; i++; continue;
+      }
+      if (c === '"') { inQ = true; i++; continue; }
+      if (c === delim) { row.push(cell); cell = ''; i++; continue; }
+      if (c === '\r') { i++; continue; }
+      if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; continue; }
+      cell += c; i++;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (x) { return String(x).trim() !== ''; }); });
+  }
+
+  /* ---- numbers ---- */
+  function parseNumber(raw, decimalComma) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return NaN;
+    s = s.replace(/[^0-9.,\-]/g, '');
+    if (s === '' || s === '-') return NaN;
+    var hasDot = s.indexOf('.') >= 0, hasComma = s.indexOf(',') >= 0;
+    if (hasDot && hasComma) {
+      if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g, '').replace(',', '.');
+      else s = s.replace(/,/g, '');
+    } else if (hasComma) {
+      s = decimalComma ? s.replace(',', '.') : s.replace(/,/g, '');
+    } else if (hasDot && decimalComma && /^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+      s = s.replace(/\./g, ''); /* 1.000 in a European file means one thousand */
+    }
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  /* ---- dates: every date is handled as a whole day, with no time zone ---- */
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function validYMD(y, m, d) { return y >= 1990 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= daysInMonth(y, m); }
+  function dayNumber(o) { return Math.round(Date.UTC(o.y, o.m - 1, o.d) / 86400000); }
+  function fullYear(y) { return y < 100 ? 2000 + y : y; }
+
+  function splitDate(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return null;
+    s = s.replace(/[T ]\d{1,2}:\d{2}.*$/, '');
+    var m;
+    if ((m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/.exec(s))) return { kind: 'ymd', y: +m[1], m: +m[2], d: +m[3] };
+    if ((m = /^(\d{1,2})[-\/. ]([A-Za-z]{3,9})[-\/., ]+(\d{2,4})$/.exec(s))) {
+      var mo = MONTHS[m[2].toLowerCase().slice(0, 4)] || MONTHS[m[2].toLowerCase().slice(0, 3)];
+      return mo ? { kind: 'ymd', y: fullYear(+m[3]), m: mo, d: +m[1] } : null;
+    }
+    if ((m = /^([A-Za-z]{3,9})[-\/. ]+(\d{1,2})[-\/., ]+(\d{2,4})$/.exec(s))) {
+      var mo2 = MONTHS[m[1].toLowerCase().slice(0, 4)] || MONTHS[m[1].toLowerCase().slice(0, 3)];
+      return mo2 ? { kind: 'ymd', y: fullYear(+m[3]), m: mo2, d: +m[2] } : null;
+    }
+    if ((m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})$/.exec(s))) return { kind: 'ab', a: +m[1], b: +m[2], y: fullYear(+m[3]) };
+    return null;
+  }
+
+  function resolveDate(parts, order) {
+    if (!parts) return null;
+    var o = parts.kind === 'ymd' ? { y: parts.y, m: parts.m, d: parts.d }
+      : (order === 'dmy' ? { y: parts.y, m: parts.b, d: parts.a } : { y: parts.y, m: parts.a, d: parts.b });
+    return validYMD(o.y, o.m, o.d) ? o : null;
+  }
+
+  function minusMonths(o, n) {
+    var total = (o.y * 12 + (o.m - 1)) - n;
+    var y = Math.floor(total / 12), m = (total % 12) + 1;
+    return { y: y, m: m, d: Math.min(o.d, daysInMonth(y, m)) };
+  }
+
+  function iso(o) { return o.y + '-' + ('0' + o.m).slice(-2) + '-' + ('0' + o.d).slice(-2); }
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var o = { y: +m[1], m: +m[2], d: +m[3] };
+    return validYMD(o.y, o.m, o.d) ? o : null;
+  }
+
+  function roundUnits(x) { return Math.floor(x + 0.5); }
+  function roundCents(x) { return Math.round(x * 100) / 100; }
+
+  /* ---- the analysis ---- */
+  function analyse(text, settings) {
+    var out = { ok: false, errors: [], warnings: [], skipped: [], lots: [], totals: null, hasCost: false, needsDateOrder: false, columns: {} };
+    var months = Number(settings.months);
+    var asOf = parseISO(settings.asOf);
+    if (!asOf) { out.errors.push('The "as of" date is not a real date.'); return out; }
+    if (!(months >= 0 && months <= 36)) { out.errors.push('The minimum shelf life must be between 0 and 36 months.'); return out; }
+
+    text = String(text || '').replace(/^\uFEFF/, '');
+    if (text.trim() === '') { out.errors.push('This file is empty. Export your stock list as a CSV file and try again.'); return out; }
+
+    var delim = detectDelimiter(text);
+    var rows = parseCSV(text, delim);
+    if (rows.length < 2) { out.errors.push('This file has a header row but no stock rows.'); return out; }
+
+    var header = rows[0].map(key), col = {};
+    Object.keys(COLUMNS).forEach(function (f) {
+      for (var a = 0; a < COLUMNS[f].length && col[f] === undefined; a++) {
+        var idx = header.indexOf(COLUMNS[f][a]);
+        if (idx >= 0) col[f] = idx;
+      }
+    });
+    out.columns = col;
+    var missing = [];
+    if (col.sku === undefined && col.product === undefined) missing.push('Product (or SKU)');
+    ['expiry', 'onhand', 'rate'].forEach(function (f) { if (col[f] === undefined) missing.push(LABELS[f]); });
+    if (missing.length) {
+      out.errors.push('We could not find ' + (missing.length === 1 ? 'this column' : 'these columns') + ': ' + missing.join(', ') +
+        '. Your file has: ' + rows[0].map(function (h) { return String(h).trim(); }).join(', ') + '.');
+      return out;
+    }
+    out.hasCost = col.cost !== undefined;
+    if (!out.hasCost) out.warnings.push('No unit cost column was found, so the report counts units only, not dollars.');
+    if (col.site === undefined) out.warnings.push('No warehouse column was found, so all stock is treated as one site.');
+
+    var decimalComma = delim === ';';
+    var body = rows.slice(1);
+    var parts = body.map(function (r) { return splitDate(r[col.expiry]); });
+
+    /* day-first or month-first? Decide from the file, and ask if it cannot be told. */
+    var order = settings.dateOrder === 'dmy' || settings.dateOrder === 'mdy' ? settings.dateOrder : null;
+    var ambiguous = parts.filter(function (p) { return p && p.kind === 'ab'; });
+    if (!order && ambiguous.length) {
+      var dayFirst = ambiguous.some(function (p) { return p.a > 12; });
+      var monthFirst = ambiguous.some(function (p) { return p.b > 12; });
+      if (dayFirst && !monthFirst) order = 'dmy';
+      else if (monthFirst && !dayFirst) order = 'mdy';
+      else {
+        out.needsDateOrder = true;
+        out.errors.push('We cannot tell whether dates such as ' + String(body[parts.indexOf(ambiguous[0])][col.expiry]).trim() +
+          ' are day/month/year or month/day/year. Choose the date format above and the report will appear.');
+        return out;
+      }
+    }
+    out.dateOrder = order || 'none needed';
+
+    var asOfN = dayNumber(asOf), lots = [];
+    body.forEach(function (r, i) {
+      var rowNo = i + 2;
+      var get = function (f) { return col[f] === undefined ? '' : String(r[col[f]] == null ? '' : r[col[f]]).trim(); };
+      var exp = resolveDate(parts[i], order);
+      var qty = parseNumber(get('onhand'), decimalComma);
+      var rate = parseNumber(get('rate'), decimalComma);
+      var cost = out.hasCost ? parseNumber(get('cost'), decimalComma) : NaN;
+      var name = get('product') || get('sku');
+      if (!name) { out.skipped.push('Row ' + rowNo + ': no product name or SKU.'); return; }
+      if (!exp) { out.skipped.push('Row ' + rowNo + ' (' + name + '): expiry date "' + get('expiry') + '" could not be read.'); return; }
+      if (!(qty >= 0)) { out.skipped.push('Row ' + rowNo + ' (' + name + '): units on hand "' + get('onhand') + '" is not a number.'); return; }
+      if (isNaN(rate) || rate < 0) rate = NaN;
+      if (out.hasCost && !(cost >= 0)) cost = NaN;
+      if (qty === 0) return; /* nothing on the shelf, nothing to flag */
+      lots.push({
+        row: rowNo, sku: get('sku'), product: name, lot: get('lot') || '-', site: get('site') || 'All sites',
+        expiry: exp, expiryN: dayNumber(exp), onHand: qty, rateRaw: rate, cost: cost
+      });
+    });
+    if (!lots.length) { out.errors.push('None of the rows could be read. ' + (out.skipped[0] || '')); return out; }
+
+    /* weekly sales belong to a product at a site: average the values given on its rows */
+    var groups = {};
+    lots.forEach(function (l) {
+      var k = (l.sku || l.product) + '|' + l.site;
+      (groups[k] = groups[k] || []).push(l);
+    });
+    var noRate = 0, noCost = 0;
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k];
+      var rates = g.map(function (l) { return l.rateRaw; }).filter(function (x) { return !isNaN(x); });
+      var rate = rates.length ? rates.reduce(function (a, b) { return a + b; }, 0) / rates.length : 0;
+      if (!rates.length) noRate++;
+      g.sort(function (a, b) { return a.expiryN - b.expiryN || a.row - b.row; });
+      var sold = 0; /* units of this product already promised to older lots */
+      g.forEach(function (l) {
+        var cut = minusMonths(l.expiry, months);
+        l.cutoff = cut; l.cutoffN = dayNumber(cut); l.rate = rate;
+        l.daysLeft = l.cutoffN - asOfN;
+        var sell;
+        if (l.expiryN < asOfN) { l.status = 'expired'; sell = 0; }
+        else if (l.daysLeft <= 0) { l.status = 'past'; sell = 0; }
+        else {
+          var capacity = rate * l.daysLeft / 7 - sold;
+          sell = Math.min(l.onHand, Math.max(0, capacity));
+          sold += sell;
+        }
+        l.willSell = roundUnits(sell);
+        l.riskUnits = roundUnits(l.onHand) - l.willSell;
+        if (l.riskUnits < 0) l.riskUnits = 0;
+        if (!l.status) l.status = l.riskUnits > 0 ? 'risk' : 'ok';
+        if (out.hasCost && isNaN(l.cost) && l.riskUnits > 0) noCost++;
+        l.riskValue = out.hasCost && !isNaN(l.cost) ? roundCents(l.riskUnits * l.cost) : 0;
+      });
+    });
+    if (noRate) out.warnings.push(noRate + ' product' + (noRate === 1 ? '' : 's') + ' had no weekly sales figure and ' + (noRate === 1 ? 'was' : 'were') + ' treated as selling nothing.');
+    if (noCost) out.warnings.push(noCost + ' flagged lot' + (noCost === 1 ? '' : 's') + ' had no unit cost and count' + (noCost === 1 ? 's' : '') + ' as C$0.');
+
+    lots.sort(function (a, b) {
+      var rank = { risk: 0, past: 0, expired: 1, ok: 2 };
+      return rank[a.status] - rank[b.status] || b.riskValue - a.riskValue || b.riskUnits - a.riskUnits || a.cutoffN - b.cutoffN || a.row - b.row;
+    });
+
+    var t = { lots: lots.length, flagged: 0, riskUnits: 0, riskValue: 0, expiredLots: 0, expiredUnits: 0, expiredValue: 0, nextDeadline: null, bySite: {}, byMonth: {} };
+    lots.forEach(function (l) {
+      if (l.status === 'expired') { t.expiredLots++; t.expiredUnits += l.riskUnits; t.expiredValue += l.riskValue; return; }
+      if (l.status === 'ok') return;
+      t.flagged++; t.riskUnits += l.riskUnits; t.riskValue += l.riskValue;
+      var s = (t.bySite[l.site] = t.bySite[l.site] || { lots: 0, units: 0, value: 0 });
+      s.lots++; s.units += l.riskUnits; s.value += l.riskValue;
+      var mk = l.status === 'past' ? 'Already past the cut-off' : iso(l.cutoff).slice(0, 7);
+      var mth = (t.byMonth[mk] = t.byMonth[mk] || { lots: 0, units: 0, value: 0 });
+      mth.lots++; mth.units += l.riskUnits; mth.value += l.riskValue;
+      if (l.status === 'risk' && (t.nextDeadline === null || l.cutoffN < t.nextDeadline.n)) t.nextDeadline = { n: l.cutoffN, date: iso(l.cutoff), days: l.daysLeft };
+    });
+    t.riskValue = roundCents(t.riskValue); t.expiredValue = roundCents(t.expiredValue);
+    Object.keys(t.bySite).forEach(function (k) { t.bySite[k].value = roundCents(t.bySite[k].value); });
+    Object.keys(t.byMonth).forEach(function (k) { t.byMonth[k].value = roundCents(t.byMonth[k].value); });
+
+    out.lots = lots.map(function (l) {
+      return {
+        row: l.row, sku: l.sku, product: l.product, lot: l.lot, site: l.site, expiry: iso(l.expiry), cutoff: iso(l.cutoff),
+        daysLeft: l.daysLeft, onHand: roundUnits(l.onHand), rate: l.rate, willSell: l.willSell, riskUnits: l.riskUnits,
+        riskValue: l.riskValue, cost: isNaN(l.cost) ? null : l.cost, status: l.status
+      };
+    });
+    out.totals = t; out.ok = true; out.months = months; out.asOf = iso(asOf);
+    return out;
+  }
+
+  return { analyse: analyse, parseCSV: parseCSV, parseNumber: parseNumber, minusMonths: minusMonths, parseISO: parseISO, iso: iso };
+})();
+
+</script>
+<script>
+/* ShelfSmart prototype: the page. Files are read in the browser and never sent anywhere. */
+(function () {
+  'use strict';
+  var C = ShelfSmartCore;
+  var SAMPLE = document.getElementById('sample-data').textContent.replace(/^\s+/, '');
+  var SAMPLE_AS_OF = '2026-12-07';
+  var state = { text: null, name: null, result: null };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function money(x) { return 'C$' + Math.round(x).toLocaleString('en-CA'); }
+  function units(x) { return Math.round(x).toLocaleString('en-CA'); }
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function niceDate(isoStr) { var p = isoStr.split('-'); return MON[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; }
+  function niceMonth(ym) { var m = /^(\d{4})-(\d{2})$/.exec(ym); return m ? MON[+m[2] - 1] + ' ' + m[1] : ym; }
+  function timeLeft(l) {
+    if (l.status === 'expired') return 'Expired';
+    if (l.status === 'past') return 'Cut-off passed';
+    var w = Math.floor(l.daysLeft / 7);
+    return l.daysLeft < 14 ? l.daysLeft + ' days' : w + ' weeks';
+  }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  var STATUS = { risk: "Won't sell in time", past: 'Too late for retailers', expired: 'Expired', ok: 'On track' };
+
+  function run() {
+    if (state.text === null) return;
+    var res = C.analyse(state.text, { months: $('months').value, asOf: $('asof').value, dateOrder: $('dateorder').value });
+    state.result = res;
+    render(res);
+  }
+
+  function render(res) {
+    var msg = $('messages'); msg.innerHTML = '';
+    $('dateorder-wrap').hidden = !(res.needsDateOrder || $('dateorder').value !== 'auto');
+    res.errors.forEach(function (e) { msg.appendChild(el('p', 'msg error', e)); });
+    if (!res.ok) { $('results').hidden = true; document.body.removeAttribute('data-ready'); document.body.setAttribute('data-error', '1'); return; }
+    document.body.removeAttribute('data-error');
+    res.warnings.forEach(function (w) { msg.appendChild(el('p', 'msg warn', w)); });
+    if (res.skipped.length) {
+      var d = el('details', 'msg warn');
+      d.appendChild(el('summary', null, res.skipped.length + ' row' + (res.skipped.length === 1 ? ' was' : 's were') + ' left out because we could not read ' + (res.skipped.length === 1 ? 'it' : 'them') + '. Show which.'));
+      var ul = el('ul');
+      res.skipped.slice(0, 50).forEach(function (s) { ul.appendChild(el('li', null, s)); });
+      d.appendChild(ul); msg.appendChild(d);
+    }
+
+    var t = res.totals;
+    $('file-line').textContent = state.name + ' · ' + t.lots + ' lots read · as of ' + niceDate(res.asOf) + ' · retailers need ' + res.months + ' months of shelf life left';
+    $('t-value').textContent = res.hasCost ? money(t.riskValue) : units(t.riskUnits) + ' units';
+    $('t-value-label').textContent = res.hasCost ? "of stock won't reach retailers in time, at cost" : "won't reach retailers in time";
+    $('t-lots').textContent = t.flagged + ' of ' + t.lots;
+    $('t-units').textContent = units(t.riskUnits);
+    $('t-next').textContent = t.nextDeadline ? niceDate(t.nextDeadline.date) : 'None';
+    $('t-next-label').textContent = t.nextDeadline ? 'next retailer cut-off, ' + t.nextDeadline.days + ' days away' : 'no cut-off coming up';
+
+    var body = $('alerts-body'); body.innerHTML = '';
+    var flagged = res.lots.filter(function (l) { return l.status !== 'ok'; });
+    flagged.forEach(function (l) {
+      var tr = el('tr', 'st-' + l.status);
+      tr.setAttribute('data-row', l.row); tr.setAttribute('data-lot', l.lot); tr.setAttribute('data-status', l.status);
+      tr.setAttribute('data-risk-units', l.riskUnits); tr.setAttribute('data-risk-value', l.riskValue.toFixed(2));
+      tr.setAttribute('data-will-sell', l.willSell); tr.setAttribute('data-cutoff', l.cutoff);
+      var p = el('td'); p.appendChild(el('strong', null, l.product));
+      p.appendChild(el('span', 'sub', (l.sku ? l.sku + ' · ' : '') + 'Lot ' + l.lot));
+      tr.appendChild(p);
+      tr.appendChild(el('td', null, l.site));
+      tr.appendChild(el('td', 'nowrap', niceDate(l.expiry)));
+      var c = el('td', 'nowrap'); c.appendChild(el('strong', null, niceDate(l.cutoff))); c.appendChild(el('span', 'sub', timeLeft(l))); tr.appendChild(c);
+      var bar = el('td', 'barcell');
+      var track = el('div', 'bar');
+      var fill = el('div', 'fill'); fill.style.width = (l.onHand ? Math.round(100 * l.willSell / l.onHand) : 0) + '%';
+      track.appendChild(fill); bar.appendChild(track);
+      bar.appendChild(el('span', 'sub', units(l.willSell) + ' of ' + units(l.onHand) + ' will sell'));
+      tr.appendChild(bar);
+      tr.appendChild(el('td', 'num', units(l.riskUnits)));
+      tr.appendChild(el('td', 'num strong', res.hasCost ? money(l.riskValue) : '-'));
+      var s = el('td'); s.appendChild(el('span', 'chip chip-' + l.status, STATUS[l.status])); tr.appendChild(s);
+      body.appendChild(tr);
+    });
+    $('alerts-empty').hidden = flagged.length > 0;
+    $('alerts-table').hidden = flagged.length === 0;
+    $('ok-line').textContent = (t.lots - flagged.length) + ' other lots are on track to sell before their retailer cut-off.';
+
+    fillTable('site-body', t.bySite, function (k) { return k; }, res.hasCost);
+    var mk = Object.keys(t.byMonth).sort(function (a, b) { return (a[0] === 'A' ? '0' : a) < (b[0] === 'A' ? '0' : b) ? -1 : 1; });
+    var ordered = {}; mk.forEach(function (k) { ordered[k] = t.byMonth[k]; });
+    fillTable('month-body', ordered, niceMonth, res.hasCost);
+    $('expired-line').hidden = t.expiredLots === 0;
+    $('expired-line').textContent = 'Not counted above: ' + t.expiredLots + ' lot' + (t.expiredLots === 1 ? '' : 's') + ' already expired (' + units(t.expiredUnits) + ' units' + (res.hasCost ? ', ' + money(t.expiredValue) + ' at cost' : '') + ').';
+    $('report-head').textContent = 'Savings report, ' + niceDate(res.asOf);
+    $('report-sum').textContent = res.hasCost
+      ? money(t.riskValue) + ' of stock at cost (' + units(t.riskUnits) + ' units in ' + t.flagged + ' lots) will not reach retailers in time unless someone acts. That is the stock value at stake today.'
+      : units(t.riskUnits) + ' units in ' + t.flagged + ' lots will not reach retailers in time unless someone acts.';
+
+    $('results').hidden = false;
+    document.body.setAttribute('data-ready', '1');
+    document.body.setAttribute('data-total', t.riskValue.toFixed(2));
+    document.body.setAttribute('data-flagged', t.flagged);
+  }
+
+  function fillTable(id, obj, label, hasCost) {
+    var body = $(id); body.innerHTML = '';
+    Object.keys(obj).forEach(function (k) {
+      var tr = el('tr'); tr.setAttribute('data-key', k); tr.setAttribute('data-value', obj[k].value.toFixed(2)); tr.setAttribute('data-units', obj[k].units);
+      tr.appendChild(el('td', null, label(k)));
+      tr.appendChild(el('td', 'num', obj[k].lots));
+      tr.appendChild(el('td', 'num', units(obj[k].units)));
+      tr.appendChild(el('td', 'num strong', hasCost ? money(obj[k].value) : '-'));
+      body.appendChild(tr);
+    });
+  }
+
+  function load(text, name, asOf) {
+    state.text = text; state.name = name;
+    $('asof').value = asOf;
+    $('dateorder').value = 'auto';
+    run();
+    if (state.result && state.result.ok) $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function download(name, text, type) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  function alertsCSV() {
+    var q = function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var rows = [['Product', 'SKU', 'Lot', 'Warehouse', 'Expiry date', 'Retailer cut-off', 'Days left', 'Units on hand', 'Will sell by cut-off', 'Units at risk', 'Value at risk (C$)', 'Status']];
+    state.result.lots.filter(function (l) { return l.status !== 'ok'; }).forEach(function (l) {
+      rows.push([l.product, l.sku, l.lot, l.site, l.expiry, l.cutoff, l.daysLeft, l.onHand, l.willSell, l.riskUnits, l.riskValue.toFixed(2), STATUS[l.status]]);
+    });
+    return rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
+  }
+
+  $('asof').value = todayISO();
+  $('btn-sample').addEventListener('click', function () { load(SAMPLE, 'Sample export (fictional data)', SAMPLE_AS_OF); });
+  $('btn-template').addEventListener('click', function () { download('shelfsmart_sample_export.csv', SAMPLE, 'text/csv'); });
+  $('file').addEventListener('change', function (ev) {
+    var f = ev.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { load(String(r.result), f.name, todayISO()); };
+    r.onerror = function () { $('messages').innerHTML = ''; $('messages').appendChild(el('p', 'msg error', 'This file could not be opened. Save it as a CSV file and try again.')); };
+    r.readAsText(f);
+  });
+  ['months', 'asof', 'dateorder'].forEach(function (id) { $(id).addEventListener('change', run); });
+  $('btn-print').addEventListener('click', function () { window.print(); });
+  $('btn-csv').addEventListener('click', function () { if (state.result && state.result.ok) download('shelfsmart_alerts.csv', alertsCSV(), 'text/csv'); });
+
+  var qs = new URLSearchParams(window.location.search);
+  if (qs.get('months') && /^(3|6|9|12)$/.test(qs.get('months'))) $('months').value = qs.get('months');
+  if (qs.get('sample') === '1') {
+    state.text = SAMPLE; state.name = 'Sample export (fictional data)';
+    $('asof').value = SAMPLE_AS_OF; run();
+    if (qs.get('view') === 'report') document.body.className += ' report-only';
+  }
+})();
+
+</script>
+</body>
+</html>
